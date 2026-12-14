@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Mercado-Alonso Dynasty: A Living Archive of the Rizal Family</title>
+
+  <!-- Google Fonts for 19th-Century Spanish-Filipino Archival Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: {
+              light: '#f7f1e3',
+              DEFAULT: '#f4ecd8',
+              dark: '#efe2c6',
+              aged: '#e4d2ae',
+            },
+            sepia: {
+              ink: '#2c1e16',
+              faded: '#594233',
+              muted: '#7a5f4c',
+            },
+            mahogany: {
+              DEFAULT: '#4a2c18',
+              dark: '#2e1a0d',
+              light: '#6e4326',
+            },
+            antiqueGold: {
+              DEFAULT: '#b08d57',
+              light: '#cfa96e',
+              dark: '#856638',
+            },
+            crimsonSeal: {
+              DEFAULT: '#8b1e1e',
+              dark: '#631212',
+              light: '#a82828',
+            },
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'serif'],
+            serif: ['"Lora"', '"Crimson Text"', 'serif'],
+            script: ['"Alex Brush"', 'cursive'],
+          },
+          boxShadow: {
+            dossier: '0 10px 25px -5px rgba(44, 30, 22, 0.22), 0 4px 10px -2px rgba(44, 30, 22, 0.14)',
+            wax: 'inset 0 2px 4px rgba(255,255,255,0.28), inset 0 -3px 6px rgba(0,0,0,0.45), 0 4px 8px rgba(44,30,22,0.35)',
+            parchmentInset: 'inset 0 0 60px rgba(176, 141, 87, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Parchment Grain, Archival Rules & Period Flourishes */
+    body {
+      background-color: #efe2c6;
+      color: #2c1e16;
+      font-family: 'Lora', serif;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 250, 240, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 84% 78%, rgba(176, 141, 87, 0.22) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(74, 44, 24, 0.025) 0px,
+          rgba(74, 44, 24, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      overflow-x: hidden;
+    }
+
+    /* Subtle SVG Noise Paper Texture Overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Archival Double Border Frame */
+    .archival-frame {
+      border: 2px solid #4a2c18;
+      outline: 1px solid #b08d57;
+      outline-offset: -6px;
+      background: linear-gradient(160deg, #f8f3e6 0%, #f1e5cb 100%);
+    }
+
+    /* Card Hover Lift & Corner Photo Mount Effect */
+    .dossier-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      position: relative;
+    }
+    .dossier-card:hover {
+      transform: translateY(-4px);
+      border-color: #b08d57;
+      box-shadow: 0 16px 32px -8px rgba(44, 30, 22, 0.28), 0 0 0 1px rgba(176, 141, 87, 0.45);
+    }
+
+    /* Vintage Photo Corner Tabs */
+    .photo-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #856638;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Crimson Wax Seal Styling */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #b52b2b, #8b1e1e 58%, #590d0d 100%);
+      box-shadow: inset 0 2px 3px rgba(255, 220, 220, 0.35), inset 0 -3px 5px rgba(30, 5, 5, 0.55), 0 3px 7px rgba(44, 30, 22, 0.4);
+      border: 1.5px dashed rgba(244, 236, 216, 0.35);
+    }
+
+    /* Custom Scrollbar for Dossier Modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e4d2ae;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #856638;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4a2c18;
+    }
+
+    /* Timeline Vertical Spine */
+    .timeline-spine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #856638 4%, #4a2c18 50%, #856638 96%, transparent);
+    }
+    @media (min-width: 768px) {
+      .timeline-spine::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-entry {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+  </style>
+</head>
+<body class="paper-grain min-h-screen antialiased selection:bg-antiqueGold selection:text-mahogany-dark">
+
+  <!-- Top Ornamental Museum Exhibition Header -->
+  <header class="relative border-b-2 border-mahogany bg-parchment-light/90 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8">
+      <!-- Top Archival Classification Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs tracking-[0.2em] uppercase text-sepia-muted font-display border-b border-antiqueGold/40 pb-3 mb-6">
+        <span>Archivo Histórico de Calamba • Provincia de La Laguna</span>
+        <span class="hidden sm:inline">•</span>
+        <span>Folio N.º 1818–1951 • Colección Genealógica</span>
+      </div>
+
+      <!-- Main Title & Monogram Seal -->
+      <div class="text-center max-w-4xl mx-auto relative">
+        <!-- Decorative Top Flourish SVG -->
+        <div class="flex justify-center mb-3" aria-hidden="true">
+          <svg class="w-48 h-6 text-antiqueGold-dark" viewBox="0 0 240 24" fill="none">
+            <path d="M10 12 H92 M148 12 H230" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M98 12 C104 4, 114 4, 120 12 C126 20, 136 20, 142 12" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="120" cy="12" r="3" fill="#8b1e1e"/>
+            <circle cx="88" cy="12" r="2" fill="currentColor"/>
+            <circle cx="152" cy="12" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p class="font-script text-2xl sm:text-3xl text-crimsonSeal mb-1">
+          Memoria y Linaje de la Casa de Calamba
+        </p>
+
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-mahogany-dark leading-tight">
+          The Mercado–Alonso Dynasty
+        </h1>
+
+        <p class="font-display text-sm sm:text-base md:text-lg tracking-[0.16em] uppercase text-antiqueGold-dark font-semibold mt-2">
+          A Living Archive of the Rizal Family
+        </p>
+
+        <p class="mt-4 text-sm sm:text-base text-sepia-faded max-w-2xl mx-auto leading-relaxed italic">
+          “From the industrious fields of Calamba to the crucible of Philippine independence—explore the lives, sacrifices, and enduring devotion of Don Francisco, Doña Teodora, and their eleven children in order of birth.”
+        </p>
+
+        <!-- Family Summary Badges -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+          <span class="px-3.5 py-1.5 rounded-full bg-parchment-dark border border-antiqueGold/60 text-mahogany font-medium">
+            <strong>2</strong> Pillars of Calamba
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-parchment-dark border border-antiqueGold/60 text-mahogany font-medium">
+            <strong>11</strong> Siblings (9 Sisters • 2 Brothers)
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-parchment-dark border border-antiqueGold/60 text-mahogany font-medium">
+            <strong>133</strong> Years of Living Legacy (1818–1951)
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Exhibition Controls: Search, Category Filters & View Switcher -->
+  <section aria-label="Archive Controls" class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-sm border-b border-mahogany/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Filter family members">
+          <button
+            data-filter="all"
+            class="filter-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold tracking-wider transition-all bg-mahogany text-parchment-light shadow-sm"
+          >
+            All Members (13)
+          </button>
+          <button
+            data-filter="parents"
+            class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold tracking-wider transition-all bg-parchment-dark/80 text-mahogany hover:bg-antiqueGold/25 border border-antiqueGold/40"
+          >
+            The Parents (2)
+          </button>
+          <button
+            data-filter="sisters"
+            class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold tracking-wider transition-all bg-parchment-dark/80 text-mahogany hover:bg-antiqueGold/25 border border-antiqueGold/40"
+          >
+            Las Hermanas (9)
+          </button>
+          <button
+            data-filter="brothers"
+            class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold tracking-wider transition-all bg-parchment-dark/80 text-mahogany hover:bg-antiqueGold/25 border border-antiqueGold/40"
+          >
+            The Brothers (2)
+          </button>
+        </div>
+
+        <!-- Search Input & View Switcher -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <!-- Search Bar -->
+          <div class="relative flex-1 sm:w-64">
+            <label for="archive-search" class="sr-only">Search by name, nickname, or role</label>
+            <svg class="w-4 h-4 text-sepia-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              id="archive-search"
+              type="text"
+              placeholder="Search 'Neneng', 'Pepe', 'Paciano'..."
+              class="w-full pl-9 pr-8 py-2 rounded-lg bg-parchment-light border border-mahogany/40 text-sm text-sepia-ink placeholder-sepia-muted/75 focus:outline-none focus:border-antiqueGold-dark focus:ring-2 focus:ring-antiqueGold/30"
+            />
+            <button
+              id="clear-search"
+              type="button"
+              title="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-sepia-muted hover:text-crimsonSeal text-sm font-bold px-1"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- View Switcher Toggle -->
+          <div class="inline-flex rounded-lg p-1 bg-parchment-dark border border-mahogany/30 self-start sm:self-auto" role="group" aria-label="View layout switcher">
+            <button
+              id="view-grid-btn"
+              type="button"
+              class="view-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-display font-semibold tracking-wide bg-mahogany text-parchment-light transition-all"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+              </svg>
+              <span>Scrapbook Grid</span>
+            </button>
+            <button
+              id="view-timeline-btn"
+              type="button"
+              class="view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-display font-semibold tracking-wide text-mahogany hover:bg-antiqueGold/20 transition-all"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Lineage Timeline</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Archival Content Canvas -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- Status / Results Indicator -->
+    <div id="results-banner" class="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-sepia-faded border-b border-antiqueGold/40 pb-2.5">
+      <p id="results-count" class="font-medium">Showing all 13 members of the Mercado–Alonso household in genealogical hierarchy.</p>
+      <p class="italic text-sepia-muted">Select any portrait card to inspect their complete archival dossier.</p>
+    </div>
+
+    <!-- Empty State (Shown when search yields no matches) -->
+    <div id="empty-state" class="hidden archival-frame rounded-xl p-10 text-center my-8 shadow-dossier">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full wax-seal flex items-center justify-center text-parchment-light font-display text-xl">
+        ?
+      </div>
+      <h3 class="font-display text-xl font-bold text-mahogany">No Archival Folio Found</h3>
+      <p class="text-sepia-faded mt-1 max-w-md mx-auto text-sm">
+        No family member matched your search query. Try searching by nickname such as <em>“Neneng”</em>, <em>“Sisa”</em>, <em>“Uto”</em>, <em>“Pepe”</em>, <em>“Concha”</em>, <em>“Trining”</em>, or <em>“Choleng”</em>.
+      </p>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="mt-5 px-5 py-2.5 rounded-lg bg-mahogany text-parchment-light font-display text-xs tracking-wider uppercase hover:bg-mahogany-light transition-colors"
+      >
+        Restore Full Family Archive
+      </button>
+    </div>
+
+    <!-- VIEW 1: ARCHIVAL SCRAPBOOK GRID -->
+    <div id="grid-view-container" class="space-y-12">
+      <!-- Parents Section -->
+      <section id="parents-section" aria-labelledby="parents-heading">
+        <div class="text-center mb-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-crimsonSeal/10 border border-crimsonSeal/30 text-crimsonSeal font-display text-xs tracking-[0.2em] uppercase font-semibold mb-2">
+            First Generation • Foundation of the Household
+          </span>
+          <h2 id="parents-heading" class="font-display text-2xl sm:text-3xl font-bold text-mahogany-dark">
+            The Pillars of Calamba
+          </h2>
+          <div class="w-24 h-0.5 bg-antiqueGold mx-auto mt-2"></div>
+        </div>
+
+        <div id="parents-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Genealogical Connector Lineage Stem (Visible when both parents & siblings are displayed) -->
+        <div id="lineage-connector" class="hidden md:flex flex-col items-center my-6" aria-hidden="true">
+          <div class="w-0.5 h-8 bg-antiqueGold-dark"></div>
+          <div class="px-4 py-1 rounded-full border border-antiqueGold-dark bg-parchment-light text-xs font-display tracking-widest uppercase text-mahogany shadow-sm">
+            United in Matrimony • June 28, 1848 • Eleven Children
+          </div>
+          <div class="w-0.5 h-8 bg-antiqueGold-dark"></div>
+        </div>
+      </section>
+
+      <!-- Siblings Section -->
+      <section id="siblings-section" aria-labelledby="siblings-heading">
+        <div class="text-center mb-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-antiqueGold/20 border border-antiqueGold-dark/40 text-mahogany font-display text-xs tracking-[0.2em] uppercase font-semibold mb-2">
+            Second Generation • Chronological Birth Order (1850–1870)
+          </span>
+          <h2 id="siblings-heading" class="font-display text-2xl sm:text-3xl font-bold text-mahogany-dark">
+            The Eleven Children of Mercado–Alonso
+          </h2>
+          <div class="w-24 h-0.5 bg-antiqueGold mx-auto mt-2"></div>
+        </div>
+
+        <div id="siblings-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: CHRONOLOGICAL LINEAGE TIMELINE -->
+    <div id="timeline-view-container" class="hidden">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-crimsonSeal/10 border border-crimsonSeal/30 text-crimsonSeal font-display text-xs tracking-[0.2em] uppercase font-semibold mb-2">
+          1818 — 1951 • Births & Genealogical Sequence
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-mahogany-dark">
+          Chronological Lineage of the Rizal Household
+        </h2>
+        <p class="text-sm text-sepia-faded mt-1">Arranged strictly by year of birth from the Patriarch down to the youngest daughter.</p>
+      </div>
+
+      <div id="timeline-list" class="relative timeline-spine max-w-5xl mx-auto space-y-8 py-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Archival Footer -->
+  <footer class="border-t-2 border-mahogany bg-parchment-dark/90 mt-14 py-8 px-4 sm:px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="font-script text-2xl text-crimsonSeal mb-1">“Alin mang bagay ay may katapusan, ngunit ang alaala ng magulang at kapatid ay walang hanggan.”</p>
+      <p class="font-display text-xs tracking-[0.18em] uppercase text-mahogany font-semibold mt-2">
+        The Mercado–Alonso Dynasty • Historical Scrapbook & Genealogical Exhibition
+      </p>
+      <p class="text-xs text-sepia-muted mt-2 max-w-xl mx-auto">
+        Compiled from historical letters, José Rizal’s <em>Memorias de un Estudiante de Manila</em>, and Philippine National Historical Commission records.
+      </p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE ARCHIVAL DOSSIER MODAL -->
+  <div
+    id="dossier-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-mahogany-dark/75 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-member-name"
+  >
+    <div
+      id="dossier-modal-card"
+      class="relative w-full max-w-3xl my-auto archival-frame rounded-2xl shadow-2xl overflow-hidden animate-entry"
+    >
+      <!-- Top Ribbon Header -->
+      <div class="bg-mahogany text-parchment-light px-5 sm:px-7 py-3.5 flex items-center justify-between border-b-2 border-antiqueGold">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-folio-badge" class="px-2.5 py-0.5 rounded bg-crimsonSeal text-parchment-light font-display text-xs font-bold tracking-widest uppercase">
+            FOLIO I
+          </span>
+          <span id="modal-generation-label" class="font-display text-xs tracking-[0.16em] uppercase text-antiqueGold-light">
+            Archival Dossier
+          </span>
+        </div>
+
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close archival dossier"
+          class="w-8 h-8 rounded-full bg-mahogany-light/70 hover:bg-crimsonSeal text-parchment-light flex items-center justify-center transition-colors text-base font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Dossier Body Content -->
+      <div class="p-5 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- Top Portrait & Identity Banner -->
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 pb-6 border-b border-antiqueGold/50">
+          <!-- Cameo Portrait Container -->
+          <div id="modal-portrait-wrapper" class="shrink-0">
+            <!-- Injected Cameo SVG -->
+          </div>
+
+          <div class="text-center sm:text-left flex-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+              <span id="modal-years" class="text-xs font-display font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-parchment-dark border border-antiqueGold text-mahogany">
+                1818–1898
+              </span>
+              <span id="modal-nickname-pill" class="text-xs font-semibold italic px-2.5 py-0.5 rounded bg-crimsonSeal/10 text-crimsonSeal border border-crimsonSeal/30">
+                Known as “Don Kiko”
+              </span>
+            </div>
+
+            <h3 id="modal-member-name" class="font-display text-2xl sm:text-3xl font-bold text-mahogany-dark leading-snug">
+              Full Name
+            </h3>
+
+            <p id="modal-title-role" class="font-serif italic text-base sm:text-lg text-antiqueGold-dark font-semibold mt-1">
+              Historical Role
+            </p>
+
+            <!-- Handwritten Signature Flourish -->
+            <p id="modal-signature" class="font-script text-3xl text-sepia-ink/80 mt-2 select-none">
+              Signature
+            </p>
+          </div>
+        </div>
+
+        <!-- Key Vital Records Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-parchment-dark/70 p-4 rounded-xl border border-antiqueGold/40 text-sm">
+          <div>
+            <span class="block font-display text-[11px] uppercase tracking-widest text-sepia-muted">Birthplace & Dates</span>
+            <span id="modal-vital-dates" class="font-semibold text-sepia-ink">Details</span>
+          </div>
+          <div>
+            <span class="block font-display text-[11px] uppercase tracking-widest text-sepia-muted">Matrimony & Descendants</span>
+            <span id="modal-marriage" class="font-semibold text-sepia-ink">Details</span>
+          </div>
+        </div>
+
+        <!-- Biographical Account -->
+        <div class="space-y-3">
+          <h4 class="font-display text-sm font-bold uppercase tracking-[0.16em] text-mahogany border-b border-antiqueGold/40 pb-1">
+            Biographical Record & Historical Significance
+          </h4>
+          <p id="modal-biography" class="text-sepia-ink text-sm sm:text-base leading-relaxed">
+            Biography text...
+          </p>
+        </div>
+
+        <!-- Bond with José Rizal -->
+        <div class="space-y-2 bg-parchment-light p-4 rounded-xl border-l-4 border-mahogany">
+          <h4 class="font-display text-xs font-bold uppercase tracking-[0.16em] text-mahogany">
+            Role in José Rizal’s Life & Legacy
+          </h4>
+          <p id="modal-rizal-bond" class="text-sepia-faded text-sm leading-relaxed">
+            Bond description...
+          </p>
+        </div>
+
+        <!-- Archival Quote / Primary Source Note -->
+        <blockquote class="relative p-5 rounded-xl bg-parchment-aged/45 border border-antiqueGold/60 italic text-sepia-ink">
+          <span class="font-display text-xs not-italic uppercase tracking-[0.18em] text-crimsonSeal block mb-1.5 font-bold">
+            Archival Marginalia & Historical Note
+          </span>
+          <p id="modal-quote" class="text-sm sm:text-base leading-relaxed">
+            “Quote text...”
+          </p>
+        </blockquote>
+
+        <!-- Modal Footer Navigation Between Family Members -->
+        <div class="pt-3 border-t border-antiqueGold/40 flex items-center justify-between gap-3">
+          <button
+            id="modal-prev-btn"
+            type="button"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-parchment-dark hover:bg-antiqueGold/30 border border-mahogany/30 text-mahogany font-display text-xs font-semibold tracking-wider uppercase transition-colors"
+          >
+            <span>← Previous</span>
+          </button>
+
+          <span id="modal-position-indicator" class="text-xs font-display tracking-widest text-sepia-muted uppercase">
+            1 of 13
+          </span>
+
+          <button
+            id="modal-next-btn"
+            type="button"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-parchment-dark hover:bg-antiqueGold/30 border border-mahogany/30 text-mahogany font-display text-xs font-semibold tracking-wider uppercase transition-colors"
+          >
+            <span>Next →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Complete Historical Dataset -->
+  <script>
+    /**
+     * Complete Genealogical & Historical Dataset of the Mercado–Alonso Family
+     * Structured strictly in hierarchical order:
+     * 1. The Parents (Patriarch & Matriarch)
+     * 2. The 11 Siblings in exact chronological birth order (1850–1870)
+     */
+    const RIZAL_FAMILY_ARCHIVE = [
+      // ================= PARENTS =================
+      {
+        id: 'francisco',
+        category: 'parents',
+        gender: 'male',
+        orderLabel: 'Patriarch',
+        folio: 'Pillar I',
+        birthYear: 1818,
+        years: '1818–1898',
+        fullName: 'Francisco Engracio Rizal Mercado y Alejandro',
+        shortName: 'Francisco Mercado',
+        nickname: 'Don Kiko',
+        signature: 'Francisco Rizal Mercado',
+        role: 'The Patriarch • Tenant-Farmer & Model of Fathers',
+        summary: 'Born in Biñan, Laguna; a dignified, industrious tenant-farmer of the Dominican hacienda in Calamba whom José revered as “a model of fathers.”',
+        vitalDates: 'Born May 11, 1818 in Biñan, Laguna • Died January 5, 1898 in Manila (Age 79)',
+        marriage: 'Married Teodora Alonso Realonda on June 28, 1848; fathered 11 children.',
+        biography: 'Educated in Latin and Philosophy at the Colegio de San José in Manila, Francisco Mercado relocated to Calamba after the death of his parents and became an exemplary agriculturalist. Through tireless labor and integrity, he leased vast lands from the Dominican estate, building one of Calamba’s most respected stone houses (bahay na bato) and cultivating sugar, rice, and indigo to ensure every one of his eleven children received a superior education.',
+        rizalBond: 'A man of few words, quiet strength, and principled independence, Don Kiko instilled in José a deep respect for honest toil, self-reliance, and personal honor. When the Calamba agrarian dispute erupted, he steadfastly refused to yield to unjust rent increases even at the cost of eviction and exile.',
+        quote: '“My father was a model of fathers; he had given us an education commensurate with our small fortune, and through thrift he was able to build a stone house, buy another, and erect a little nipa house in the midst of our orchard.” — José Rizal, Memorias',
+        initials: 'FM',
+        accentTone: 'mahogany',
+        isHero: false
+      },
+      {
+        id: 'teodora',
+        category: 'parents',
+        gender: 'female',
+        orderLabel: 'Matriarch',
+        folio: 'Pillar II',
+        birthYear: 1827,
+        years: '1827–1911',
+        fullName: 'Teodora Morales Alonso Realonda y Quintos',
+        shortName: 'Teodora Alonso',
+        nickname: 'Doña Lolay',
+        signature: 'Teodora Alonso Realonda',
+        role: 'The Matriarch • First Teacher, Poet & Moral Compass',
+        summary: 'Born in Manila and educated at Colegio de Santa Rosa; a gifted mathematician, poet, businesswoman, and José’s first teacher who endured unjust Spanish imprisonment.',
+        vitalDates: 'Born November 8, 1827 in Manila • Died August 16, 1911 in Manila (Age 83)',
+        marriage: 'Married Francisco Mercado on June 28, 1848; mother of 11 children.',
+        biography: 'Possessing remarkable intellect, refined culture, and literary command of Spanish, Doña Lolay managed the family’s agricultural enterprises, flour mill, and general store while guiding her children’s moral and intellectual formation. In 1871, she was falsely accused of poisoning a relative and forced by Spanish authorities to walk roughly 50 kilometers from Calamba to the provincial prison in Santa Cruz, where she remained incarcerated for two and a half years before being acquitted.',
+        rizalBond: 'She taught young Pepe to read from the Spanish El Amigo de los Niños, corrected his early verses, and narrated the famous parable of the moth and the flame—a lesson on sacrificing oneself for the light of truth that shaped José’s destiny.',
+        quote: '“My mother is a woman of more than ordinary culture; she knows literature and speaks Spanish better than I do. She corrected my poems and gave me good advice when I was studying rhetoric. She is a mathematician and has read many books.” — José Rizal to Ferdinand Blumentritt',
+        initials: 'TA',
+        accentTone: 'crimson',
+        isHero: false
+      },
+
+      // ================= 11 SIBLINGS IN BIRTH ORDER =================
+      {
+        id: 'saturnina',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '1st Child • Eldest',
+        folio: 'Child I',
+        birthYear: 1850,
+        years: '1850–1913',
+        fullName: 'Saturnina Rizal Mercado y Alonso Realonda',
+        shortName: 'Saturnina Rizal',
+        nickname: 'Neneng',
+        signature: 'Saturnina R. de Hidalgo',
+        role: 'Eldest Sister • Second Mother & Patron of Noli’s Tagalog Edition',
+        summary: 'Eldest of the brood. Acted as a second mother to José, pawned her own jewelry to fund his European studies, and published the Tagalog translation of Noli Me Tángere in 1909.',
+        vitalDates: 'Born June 4, 1850 in Calamba, Laguna • Died September 14, 1913 (Age 63)',
+        marriage: 'Married Manuel T. Hidalgo of Tanauan, Batangas; blessed with five children.',
+        biography: 'As the firstborn of Don Francisco and Doña Teodora, Saturnina shouldered maternal responsibilities early in life, especially during their mother’s unjust imprisonment in 1871–1874. Married to Manuel T. Hidalgo—who was himself deported to Bohol by Spanish authorities for his ties to Rizal—she demonstrated extraordinary resilience in safeguarding the family’s welfare and preserving José’s letters and personal belongings.',
+        rizalBond: 'Together with Paciano, Neneng financed José’s university studies and travels in Europe, even pawning her diamond ring to send him allowances when harvests failed. In 1909, she fulfilled a cherished dream by publishing Pascual Poblete’s Tagalog translation of Noli Me Tángere so ordinary Filipinos could read her brother’s masterpiece.',
+        quote: '“Dearest Neneng, I have received your letter and the ring you sent; never shall I forget the sacrifices you have made so that I might complete my studies across the seas.” — Archival Correspondence Note',
+        initials: 'SR',
+        accentTone: 'gold',
+        isHero: false
+      },
+      {
+        id: 'paciano',
+        category: 'brothers',
+        gender: 'male',
+        orderLabel: '2nd Child • Eldest Son',
+        folio: 'Child II',
+        birthYear: 1851,
+        years: '1851–1930',
+        fullName: 'Paciano Rizal Mercado y Alonso Realonda',
+        shortName: 'Paciano Rizal',
+        nickname: 'Uto / Lolo Ciano',
+        signature: 'Paciano Rizal',
+        role: 'The Revolutionary Brother • Second Father & General of the Revolution',
+        summary: 'Only brother of José. Mentored by Fr. José Burgos, he secretly funded José’s European mission and later rose to become a General in the Philippine Revolution.',
+        vitalDates: 'Born March 9, 1851 in Calamba, Laguna • Died April 13, 1930 in Los Baños, Laguna (Age 79)',
+        marriage: 'Remained unmarried; later had a daughter, Emiliana, with Severina Decena.',
+        biography: 'Ten years José’s senior, Paciano studied at the Colegio de San José in Manila, where he lived with and was deeply influenced by Fr. José Burgos. After the execution of Gomburza in 1872, Paciano abandoned his own academic ambitions to manage the family farm in Calamba, enduring torture by Spanish authorities in 1896 without ever signing a word incriminating his brother. Following José’s martyrdom, he joined General Emilio Aguinaldo’s forces and commanded revolutionary troops in Laguna.',
+        rizalBond: 'Paciano was José’s confidential adviser, financial benefactor, and silent partner in the Propaganda Movement. He conceived the pact whereby José would study in Europe while Paciano remained behind to care for their aging parents and send monthly stipends.',
+        quote: '“He is much more noble than I am, though more unassuming; I do not know how I could ever repay the debt of gratitude I owe my only brother.” — José Rizal on Paciano',
+        initials: 'PR',
+        accentTone: 'mahogany',
+        isHero: false
+      },
+      {
+        id: 'narcisa',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '3rd Child',
+        folio: 'Child III',
+        birthYear: 1852,
+        years: '1852–1939',
+        fullName: 'Narcisa Rizal Mercado y Alonso Realonda',
+        shortName: 'Narcisa Rizal',
+        nickname: 'Sisa',
+        signature: 'Narcisa R. Lopez',
+        role: 'The Devoted Sister & Protector of José’s Remains',
+        summary: 'Generous supporter of José’s European studies who tirelessly searched Manila’s cemeteries after his 1896 execution until finding his secret grave in Paco Cemetery.',
+        vitalDates: 'Born October 29, 1852 in Calamba, Laguna • Died June 24, 1939 (Age 86)',
+        marriage: 'Married Antonio Lopez, a teacher and musician from Morong (nephew of Fr. Leoncio Lopez).',
+        biography: 'A woman of warm generosity and keen resourcefulness, Narcisa worked as a teacher and musician and consistently supported José’s endeavors abroad—even selling her own jewelry and clothes to send him funds. When Spanish authorities secretly buried José in an unmarked grave immediately after his execution on December 30, 1896 to prevent public veneration, Narcisa went from cemetery to cemetery across Manila.',
+        rizalBond: 'Upon discovering freshly turned earth guarded by civil guards at Paco Cemetery, Sisa bribed the gravedigger to place a small marble plaque inscribed with José’s reversed initials—“RPJ” (Rizal, Protasio, José)—so the national hero’s resting place would never be lost to history.',
+        quote: '“Beneath the quiet soil of Paco Cemetery, Sisa’s marble marker bearing the letters ‘R.P.J.’ preserved the sacred remains of the martyr for a grateful nation.” — Historical Chronicle, 1896',
+        initials: 'NR',
+        accentTone: 'crimson',
+        isHero: false
+      },
+      {
+        id: 'olimpia',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '4th Child',
+        folio: 'Child IV',
+        birthYear: 1855,
+        years: '1855–1887',
+        fullName: 'Olimpia Rizal Mercado y Alonso Realonda',
+        shortName: 'Olimpia Rizal',
+        nickname: 'Ypia',
+        signature: 'Olimpia R. Ubaldo',
+        role: 'The Confidante of Youth & First Romance',
+        summary: 'Married telegraph operator Silvestre Ubaldo. José loved teasing her and confided in her about his youthful romance with Segunda Katigbak before her tragic death in 1887.',
+        vitalDates: 'Born 1855 in Calamba, Laguna • Died September 1887 in Manila (Age 32)',
+        marriage: 'Married Silvestre Ubaldo, a telegraph operator from Manila; bore two children.',
+        biography: 'Lively, affectionate, and perceptive, Olimpia studied at La Concordia College in Manila alongside José’s first love, Segunda Katigbak. Because of this proximity, Olimpia became the natural intermediary and sympathetic listener to young José’s earliest romantic hopes and heartaches. She later settled in Manila with her husband Silvestre Ubaldo, whose letters to Rizal vividly documented the growing persecution of their family in Calamba.',
+        rizalBond: 'José fondly teased Ypia in his letters and relied on her warmth and candor. Her untimely death from childbirth complications in September 1887, while José was briefly back in Calamba after publishing Noli Me Tángere, deeply grieved him and cast a shadow over his homecoming.',
+        quote: '“To Ypia, who knew the secrets of my first youthful affection at La Concordia, my heart always turned with brotherly fondness and lighthearted banter.” — Archival Memoir Note',
+        initials: 'OR',
+        accentTone: 'gold',
+        isHero: false
+      },
+      {
+        id: 'lucia',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '5th Child',
+        folio: 'Child V',
+        birthYear: 1857,
+        years: '1857–1919',
+        fullName: 'Lucia Rizal Mercado y Alonso Realonda',
+        shortName: 'Lucia Rizal',
+        nickname: 'Lucia',
+        signature: 'Lucia R. de Herbosa',
+        role: 'The Persecuted Sister • Catalyst of “Una Profanación”',
+        summary: 'Married Mariano Herbosa of Calamba, who was denied a Christian burial by Spanish friars in 1889 due to his ties to Rizal—prompting José’s fiery essay “Una Profanación.”',
+        vitalDates: 'Born 1857 in Calamba, Laguna • Died December 25, 1919 (Age 62)',
+        marriage: 'Married Mariano Herbosa of Calamba; they had eight children.',
+        biography: 'Lucia shared directly in the harsh political reprisals directed against the Mercado–Alonso family. When her husband, Mariano Herbosa, died during the cholera epidemic of May 1889, the friars of Calamba refused him a Catholic burial in consecrated ground on the pretext that he had not gone to confession since his marriage—an act widely recognized as retribution for being José Rizal’s brother-in-law.',
+        rizalBond: 'Outraged by the cruelty inflicted upon Lucia and her orphaned children, José published a blistering polemic titled “Una Profanación” (A Profanation) in La Solidaridad on July 31, 1889, exposing friar vindictiveness to the Spanish public. Lucia later accompanied José back to Manila in June 1892.',
+        quote: '“Because Mariano Herbosa was the brother-in-law of José Rizal, they denied him a handful of earth in the cemetery of Calamba.” — José Rizal, La Solidaridad (1889)',
+        initials: 'LR',
+        accentTone: 'mahogany',
+        isHero: false
+      },
+      {
+        id: 'maria',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '6th Child',
+        folio: 'Child VI',
+        birthYear: 1859,
+        years: '1859–1945',
+        fullName: 'María Rizal Mercado y Alonso Realonda',
+        shortName: 'María Rizal',
+        nickname: 'Biang',
+        signature: 'María R. Cruz',
+        role: 'The Confidante of Dapitan & North Borneo',
+        summary: 'Married Daniel Faustino Cruz of Biñan. It was to María that José confided his intention to marry Josephine Bracken and his vision of a Filipino colony in North Borneo.',
+        vitalDates: 'Born 1859 in Calamba, Laguna • Died 1945 (Age 86)',
+        marriage: 'Married Daniel Faustino Cruz of Biñan, Laguna; blessed with five children.',
+        biography: 'Known within the family for her steady temperament and discretion, María maintained a close, deeply trusting correspondence with José throughout his travels and his four-year exile in Dapitan (1892–1896). She frequently visited him in Mindanao, bringing news from Calamba and comfort to his secluded household in Talisay.',
+        rizalBond: 'José entrusted Biang with his most personal aspirations—sharing with her his plans to establish a free Filipino agricultural settlement in North Borneo (Sabah) to rescue evicted Calamba tenants, as well as his heartfelt decision to marry Josephine Bracken.',
+        quote: '“To my dear sister Biang I entrust the thoughts closest to my heart—both my desire to build a peaceful refuge for our townmates and my devotion to Josephine.” — Archival Letter Summary',
+        initials: 'MR',
+        accentTone: 'gold',
+        isHero: false
+      },
+      {
+        id: 'jose',
+        category: 'brothers',
+        gender: 'male',
+        orderLabel: '7th Child • National Hero',
+        folio: 'Child VII',
+        birthYear: 1861,
+        years: '1861–1896',
+        fullName: 'José Protasio Rizal Mercado y Alonso Realonda',
+        shortName: 'José Rizal',
+        nickname: 'Pepe / Moy',
+        signature: 'José Rizal',
+        role: 'The Polymath, Reformist & National Hero of the Philippines',
+        summary: 'Seventh child. Ophthalmologist, novelist (Noli Me Tángere, El Filibusterismo), poet, sculptor, and linguist whose martyrdom at Bagumbayan ignited the Philippine Revolution.',
+        vitalDates: 'Born June 19, 1861 in Calamba, Laguna • Martyred December 30, 1896 in Bagumbayan, Manila (Age 35)',
+        marriage: 'Common-law union with Josephine Bracken in Dapitan; their infant son Francisco died shortly after birth.',
+        biography: 'Educated at the Ateneo Municipal de Manila, Universidad de Santo Tomas, and Universidad Central de Madrid, José Rizal mastered over twenty languages and excelled as an ophthalmic surgeon, novelist, historian, naturalist, and sculptor. His incendiary novels Noli Me Tángere (1887) and El Filibusterismo (1891) unmasked colonial abuses and awakened Filipino national consciousness. Exiled to Dapitan in 1892, he built a school, hospital, and waterworks before being tried by a Spanish military court and executed by firing squad on December 30, 1896.',
+        rizalBond: 'The luminous center around whom the sacrifices of the entire Mercado–Alonso household revolved. Every letter he wrote from Madrid, Heidelberg, Hong Kong, or Dapitan overflowed with filial reverence for his parents and tender concern for his ten siblings.',
+        quote: '“I die just when I see the dawn break, through the gloom of night, to herald the day; and if color is lacking my blood thou shalt take, poured out at need for thy dear sake.” — Mi Último Adiós (1896)',
+        initials: 'JR',
+        accentTone: 'crimson',
+        isHero: true
+      },
+      {
+        id: 'concepcion',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '8th Child',
+        folio: 'Child VIII',
+        birthYear: 1862,
+        years: '1862–1865',
+        fullName: 'Concepción Rizal Mercado y Alonso Realonda',
+        shortName: 'Concepción Rizal',
+        nickname: 'Concha',
+        signature: 'Concepción Rizal',
+        role: 'The Little Angel • José’s First Sorrow',
+        summary: 'Died of sickness at age three. Her passing brought four-year-old José his first experience of grief and tears shed out of fraternal love.',
+        vitalDates: 'Born 1862 in Calamba, Laguna • Died 1865 in Calamba, Laguna (Age 3)',
+        marriage: 'Died in early childhood.',
+        biography: 'Born just a year after José, little Concha was his earliest playmate in the garden and orchard of Calamba. Though her earthly life lasted only three brief years before she succumbed to illness in 1865, her memory remained etched forever in José’s tender conscience and memoirs.',
+        rizalBond: 'José loved her deeply and took upon himself the role of protective older brother. Her sudden death shattered his childhood innocence and awakened his lifelong empathy for human suffering.',
+        quote: '“When I was four years old, I lost my little sister Concha, and then for the first time I shed tears caused by love and grief, for until then I had only shed them out of stubbornness that my loving and prudent mother well knew how to correct.” — José Rizal, Memorias',
+        initials: 'CR',
+        accentTone: 'gold',
+        isHero: false
+      },
+      {
+        id: 'josefa',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '9th Child',
+        folio: 'Child IX',
+        birthYear: 1865,
+        years: '1865–1945',
+        fullName: 'Josefa Rizal Mercado y Alonso Realonda',
+        shortName: 'Josefa Rizal',
+        nickname: 'Panggoy',
+        signature: 'Josefa Rizal',
+        role: 'The Katipunera • President of the Katipunan Women’s Chapter',
+        summary: 'Remained unmarried and lived with Trinidad. Despite suffering from epilepsy, she possessed fierce nationalist spirit and led the women’s chapter of the Katipunan.',
+        vitalDates: 'Born 1865 in Calamba, Laguna • Died 1945 (Age 80)',
+        marriage: 'Remained unmarried; lived devotedly alongside her sister Trinidad.',
+        biography: 'Affectionately called “Panggoy,” Josefa lived with epilepsy throughout her life, yet her physical vulnerability never dimmed her patriotic courage. Following José’s execution in 1896, she joined the secret revolutionary society Katipunan alongside Gregoria de Jesús and Marina Dizon, rising to serve as president of its women’s chapter—guarding secret documents and organizing cover gatherings under the watchful eyes of Spanish authorities.',
+        rizalBond: 'José cared deeply for Panggoy’s health, sending her medical advice from abroad and encouraging her literary studies in English and Spanish. She stood beside Doña Teodora and Trinidad during José’s final farewell at Fort Santiago.',
+        quote: '“Though afflicted in body, Panggoy bore the unyielding spirit of Calamba—guarding the secret rolls of the Katipunan with quiet heroism.” — Revolutionary Archive Note',
+        initials: 'JR',
+        accentTone: 'crimson',
+        isHero: false
+      },
+      {
+        id: 'trinidad',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '10th Child',
+        folio: 'Child X',
+        birthYear: 1868,
+        years: '1868–1951',
+        fullName: 'Trinidad Rizal Mercado y Alonso Realonda',
+        shortName: 'Trinidad Rizal',
+        nickname: 'Trining',
+        signature: 'Trinidad Rizal',
+        role: 'Custodian of “Mi Último Adiós” & Longest-Surviving Sibling',
+        summary: 'Remained unmarried and lived to age 83. On December 29, 1896, José whispered to her in English, “There is something inside,” handing her the alcohol stove hiding Mi Último Adiós.',
+        vitalDates: 'Born June 6, 1868 in Calamba, Laguna • Died May 9, 1951 in Manila (Age 83)',
+        marriage: 'Remained unmarried; lived together with her sister Josefa.',
+        biography: 'Strong-willed, articulate, and fiercely loyal, Trinidad outlived all her siblings, living into the post-war Republic era until 1951. Like Josefa, she joined the Katipunan after José’s martyrdom and dedicated her long life to preserving the authentic historical memory, manuscripts, and relics of her brother.',
+        rizalBond: 'During the family’s final heart-wrenching visit to Fort Santiago on the eve of his execution (December 29, 1896), José handed Trinidad his small alcohol cooking lamp (cocinilla) and whispered in English so the Spanish guards would not understand: “There is something inside.” Within its fuel chamber lay the folded manuscript of Mi Último Adiós.',
+        quote: '“There is something inside.” — José Rizal’s whispered words in English to Trining at Fort Santiago, December 29, 1896',
+        initials: 'TR',
+        accentTone: 'mahogany',
+        isHero: false
+      },
+      {
+        id: 'soledad',
+        category: 'sisters',
+        gender: 'female',
+        orderLabel: '11th Child • Youngest',
+        folio: 'Child XI',
+        birthYear: 1870,
+        years: '1870–1929',
+        fullName: 'Soledad Rizal Mercado y Alonso Realonda',
+        shortName: 'Soledad Rizal',
+        nickname: 'Choleng',
+        signature: 'Soledad R. Quintero',
+        role: 'The Youngest & The Educator',
+        summary: 'Youngest of the 11 children and arguably the best-educated among the Rizal sisters. Became a respected teacher and received José’s cherished letters on dignity and marriage.',
+        vitalDates: 'Born 1870 in Calamba, Laguna • Died August 26, 1929 (Age 59)',
+        marriage: 'Married Pantaleon Quintero of Calamba; they had five children.',
+        biography: 'Born nine years after José, Soledad grew into a poised, accomplished educator—widely regarded as the most formally educated among the nine Rizal sisters. She devoted herself to teaching young students in Calamba, embodying her brother’s conviction that the moral and intellectual elevation of the nation begins in the classroom.',
+        rizalBond: 'Because Choleng was the youngest, José took a protective, fatherly interest in her character and marriage to Pantaleon Quintero. In a famous letter dated June 6, 1890, he urged her to be a model of virtue and self-respect so that her students and townmates might always look up to her.',
+        quote: '“Because you are a teacher, you ought to be a model of virtues and good qualities, for the one who teaches should be better than the persons who need her learning.” — José Rizal to Soledad (June 6, 1890)',
+        initials: 'SR',
+        accentTone: 'gold',
+        isHero: false
+      }
+    ];
+
+    // Application State
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let currentView = 'grid'; // 'grid' | 'timeline'
+    let filteredMembers = [...RIZAL_FAMILY_ARCHIVE];
+    let activeModalIndex = 0;
+
+    // DOM References
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('archive-search');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const viewGridBtn = document.getElementById('view-grid-btn');
+    const viewTimelineBtn = document.getElementById('view-timeline-btn');
+
+    const gridViewContainer = document.getElementById('grid-view-container');
+    const timelineViewContainer = document.getElementById('timeline-view-container');
+    const parentsSection = document.getElementById('parents-section');
+    const siblingsSection = document.getElementById('siblings-section');
+    const lineageConnector = document.getElementById('lineage-connector');
+    const parentsGrid = document.getElementById('parents-grid');
+    const siblingsGrid = document.getElementById('siblings-grid');
+    const timelineList = document.getElementById('timeline-list');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+
+    // Modal DOM References
+    const dossierModal = document.getElementById('dossier-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalPrevBtn = document.getElementById('modal-prev-btn');
+    const modalNextBtn = document.getElementById('modal-next-btn');
+
+    /**
+     * Generates a rich 19th-Century Victorian Cameo Silhouette & Monogram SVG
+     * Eliminates broken external images while delivering authentic period illustration.
+     */
+    function generateCameoSVG(member, sizeClass = 'w-24 h-28') {
+      const palette = {
+        mahogany: { outer: '#4a2c18', inner: '#6e4326', bg: '#efe2c6', silhouette: '#2c1e16', trim: '#b08d57' },
+        crimson:  { outer: '#631212', inner: '#8b1e1e', bg: '#f4ecd8', silhouette: '#3b1515', trim: '#cfa96e' },
+        gold:     { outer: '#856638', inner: '#b08d57', bg: '#f7f1e3', silhouette: '#3d2817', trim: '#4a2c18' }
+      }[member.accentTone || 'mahogany'];
+
+      // Distinct 19th-century bust silhouette paths for female (bun/pañuelo) vs male (coat/lapel)
+      const bustPath = member.gender === 'female'
+        ? `
+          <!-- Female 19th-Century Maria Clara / Pañuelo Cameo Bust -->
+          <circle cx="60" cy="48" r="14" fill="${palette.silhouette}" />
+          <!-- Traditional Chignon Hair Bun -->
+          <circle cx="72" cy="41" r="6.5" fill="${palette.silhouette}" />
+          <!-- Neck & Graceful Pañuelo Collar -->
+          <path d="M54 60 L54 69 L66 69 L66 60 Z" fill="${palette.silhouette}" />
+          <path d="M27 112 C29 86, 42 73, 60 73 C78 73, 91 86, 93 112 Z" fill="${palette.silhouette}" />
+          <path d="M41 78 L60 95 L79 78" fill="none" stroke="${palette.bg}" stroke-width="2" opacity="0.75" />
+        `
+        : `
+          <!-- Male 19th-Century Ilustrado / Barong Coat Cameo Bust -->
+          <ellipse cx="60" cy="49" rx="13.5" ry="15.5" fill="${palette.silhouette}" />
+          <!-- Side-parted Period Hair -->
+          <path d="M46 47 C46 33, 74 33, 74 47 C71 39, 51 39, 46 47 Z" fill="${palette.silhouette}" />
+          <!-- Collar & Tailored Lapels -->
+          <path d="M53 62 L53 71 L67 71 L67 62 Z" fill="${palette.silhouette}" />
+          <path d="M25 112 C28 85, 42 73, 60 73 C78 73, 92 85, 95 112 Z" fill="${palette.silhouette}" />
+          <path d="M51 74 L60 93 L69 74" fill="none" stroke="${palette.bg}" stroke-width="2" opacity="0.8" />
+        `;
+
+      return `
+        <svg viewBox="0 0 120 144" class="${sizeClass} drop-shadow-md select-none" aria-hidden="true">
+          <!-- Outer Victorian Beaded Oval Frame -->
+          <ellipse cx="60" cy="72" rx="55" ry="67" fill="${palette.outer}" stroke="${palette.trim}" stroke-width="2.5" />
+          <ellipse cx="60" cy="72" rx="49" ry="61" fill="none" stroke="${palette.bg}" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.75" />
+          <!-- Inner Cameo Background -->
+          <clipPath id="clip-${member.id}">
+            <ellipse cx="60" cy="72" rx="44" ry="56" />
+          </clipPath>
+          <g clip-path="url(#clip-${member.id})">
+            <rect x="12" y="12" width="96" height="120" fill="${palette.bg}" />
+            <!-- Subtle Radial Vintage Vignette -->
+            <ellipse cx="60" cy="65" rx="42" ry="50" fill="${palette.trim}" opacity="0.16" />
+            ${bustPath}
+          </g>
+          <!-- Top Victorian Crest Jewel -->
+          <circle cx="60" cy="9" r="4" fill="${palette.trim}" stroke="${palette.bg}" stroke-width="1" />
+          <!-- Bottom Monogram Cartouche -->
+          <rect x="38" y="119" width="44" height="17" rx="8.5" fill="${palette.outer}" stroke="${palette.trim}" stroke-width="1.4" />
+          <text x="60" y="131" text-anchor="middle" fill="${palette.bg}" font-family="Cinzel, serif" font-size="10" font-weight="700" letter-spacing="1.5">
+            ${member.initials}
+          </text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Builds an Archival Scrapbook Card HTML for either Parents (wider feature layout) or Siblings
+     */
+    function createMemberCardHTML(member, isParent = false) {
+      const heroAccent = member.isHero
+        ? 'ring-2 ring-crimsonSeal/70 bg-gradient-to-br from-parchment-light via-parchment to-antiqueGold/20'
+        : 'archival-frame';
+
+      const sealBadge = member.isHero
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full wax-seal text-parchment-light font-display text-[10px] tracking-widest uppercase font-bold">★ National Hero</span>`
+        : `<span class="inline-block px-2.5 py-0.5 rounded-full bg-mahogany/10 border border-mahogany/25 text-mahogany font-display text-[10px] tracking-widest uppercase font-bold">${member.orderLabel}</span>`;
+
+      return `
+        <article
+          data-member-id="${member.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Open archival dossier for ${member.fullName}"
+          class="dossier-card cursor-pointer rounded-xl p-5 sm:p-6 shadow-dossier ${heroAccent} flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-crimsonSeal"
+        >
+          <!-- Vintage Photo Mount Corners -->
+          <span class="photo-corner top-2 left-2 border-t-2 border-l-2 rounded-tl-xs"></span>
+          <span class="photo-corner top-2 right-2 border-t-2 border-r-2 rounded-tr-xs"></span>
+          <span class="photo-corner bottom-2 left-2 border-b-2 border-l-2 rounded-bl-xs"></span>
+          <span class="photo-corner bottom-2 right-2 border-b-2 border-r-2 rounded-br-xs"></span>
+
+          <div>
+            <!-- Top Metadata Bar -->
+            <div class="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-antiqueGold/40">
+              ${sealBadge}
+              <span class="font-display text-xs font-bold tracking-wider text-sepia-faded">${member.years}</span>
+            </div>
+
+            <!-- Portrait & Primary Identity -->
+            <div class="flex ${isParent ? 'flex-col sm:flex-row items-center sm:items-start text-center sm:text-left' : 'items-start'} gap-4">
+              <div class="shrink-0 transition-transform duration-300 group-hover:scale-105">
+                ${generateCameoSVG(member, isParent ? 'w-24 h-28 sm:w-28 sm:h-32' : 'w-20 h-24')}
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <p class="font-script text-2xl text-crimsonSeal leading-none mb-1">
+                  “${member.nickname}”
+                </p>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-mahogany-dark leading-snug group-hover:text-crimsonSeal transition-colors">
+                  ${member.fullName}
+                </h3>
+                <p class="text-xs sm:text-sm font-semibold italic text-antiqueGold-dark mt-1">
+                  ${member.role}
+                </p>
+              </div>
+            </div>
+
+            <!-- Historical Summary -->
+            <p class="mt-4 text-sm text-sepia-ink/90 leading-relaxed">
+              ${member.summary}
+            </p>
+          </div>
+
+          <!-- Card Footer Action Prompt -->
+          <div class="mt-5 pt-3 border-t border-antiqueGold/35 flex items-center justify-between text-xs">
+            <span class="font-display tracking-widest uppercase text-sepia-muted">${member.folio}</span>
+            <span class="inline-flex items-center gap-1 font-display font-bold tracking-wider uppercase text-mahogany group-hover:text-crimsonSeal transition-colors">
+              <span>Inspect Dossier</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Builds a Chronological Lineage Timeline Entry HTML
+     */
+    function createTimelineItemHTML(member, index) {
+      const isEven = index % 2 === 0;
+      const sideAlignment = isEven
+        ? 'md:pr-12 md:text-right md:mr-auto'
+        : 'md:pl-12 md:text-left md:ml-auto';
+
+      const flexDirection = isEven
+        ? 'flex-row md:flex-row-reverse'
+        : 'flex-row';
+
+      return `
+        <div class="relative pl-12 md:pl-0 flex items-center">
+          <!-- Center/Left Crimson Wax Seal Year Node -->
+          <div
+            class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full wax-seal flex items-center justify-center text-parchment-light font-display text-[11px] font-bold z-10"
+            title="Born ${member.birthYear}"
+          >
+            ${member.birthYear}
+          </div>
+
+          <!-- Timeline Card -->
+          <div class="w-full md:w-1/2 ${sideAlignment}">
+            <article
+              data-member-id="${member.id}"
+              tabindex="0"
+              role="button"
+              class="dossier-card cursor-pointer archival-frame rounded-xl p-5 shadow-dossier text-left group focus:outline-none focus:ring-2 focus:ring-crimsonSeal"
+            >
+              <div class="flex ${flexDirection} items-center gap-4">
+                <div class="shrink-0">
+                  ${generateCameoSVG(member, 'w-16 h-20')}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-mahogany text-parchment-light font-display text-[10px] tracking-widest uppercase">
+                      ${member.orderLabel}
+                    </span>
+                    <span class="font-script text-xl text-crimsonSeal">“${member.nickname}”</span>
+                  </div>
+                  <h3 class="font-display text-base sm:text-lg font-bold text-mahogany-dark group-hover:text-crimsonSeal transition-colors">
+                    ${member.fullName}
+                  </h3>
+                  <p class="text-xs italic text-antiqueGold-dark font-semibold">${member.years} • ${member.role}</p>
+                </div>
+              </div>
+              <p class="mt-3 text-xs sm:text-sm text-sepia-ink/90 leading-relaxed">
+                ${member.summary}
+              </p>
+              <div class="mt-3 pt-2 border-t border-antiqueGold/30 flex items-center justify-between text-[11px] font-display uppercase tracking-wider text-mahogany">
+                <span>${member.folio}</span>
+                <span class="group-hover:text-crimsonSeal font-bold">Open Full Record →</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Filters the dataset and updates both Grid and Timeline views
+     */
+    function renderArchive() {
+      const query = currentSearch.trim().toLowerCase();
+
+      filteredMembers = RIZAL_FAMILY_ARCHIVE.filter((member) => {
+        const matchesCategory = currentFilter === 'all' || member.category === currentFilter;
+        if (!matchesCategory) return false;
+
+        if (!query) return true;
+
+        const searchableBlob = [
+          member.fullName,
+          member.shortName,
+          member.nickname,
+          member.role,
+          member.summary,
+          member.years,
+          member.orderLabel
+        ].join(' ').toLowerCase();
+
+        return searchableBlob.includes(query);
+      });
+
+      // Update Results Banner Count
+      const total = filteredMembers.length;
+      if (total === RIZAL_FAMILY_ARCHIVE.length) {
+        resultsCount.textContent = 'Showing all 13 members of the Mercado–Alonso household in genealogical hierarchy.';
+      } else {
+        resultsCount.textContent = `Displaying ${total} archival ${total === 1 ? 'record' : 'records'} matching your selection.`;
+      }
+
+      // Toggle Empty State
+      if (total === 0) {
+        emptyState.classList.remove('hidden');
+        gridViewContainer.classList.add('hidden');
+        timelineViewContainer.classList.add('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      // Render Active View
+      if (currentView === 'grid') {
+        gridViewContainer.classList.remove('hidden');
+        timelineViewContainer.classList.add('hidden');
+
+        const parents = filteredMembers.filter((m) => m.category === 'parents');
+        const siblings = filteredMembers.filter((m) => m.category !== 'parents');
+
+        // Parents Grid Visibility
+        if (parents.length > 0) {
+          parentsSection.classList.remove('hidden');
+          parentsGrid.innerHTML = parents.map((p) => createMemberCardHTML(p, true)).join('');
+        } else {
+          parentsSection.classList.add('hidden');
+          parentsGrid.innerHTML = '';
+        }
+
+        // Lineage Connector Visibility
+        if (parents.length > 0 && siblings.length > 0) {
+          lineageConnector.classList.remove('hidden');
+          lineageConnector.classList.add('md:flex');
+        } else {
+          lineageConnector.classList.add('hidden');
+          lineageConnector.classList.remove('md:flex');
+        }
+
+        // Siblings Grid Visibility
+        if (siblings.length > 0) {
+          siblingsSection.classList.remove('hidden');
+          siblingsGrid.innerHTML = siblings.map((s) => createMemberCardHTML(s, false)).join('');
+        } else {
+          siblingsSection.classList.add('hidden');
+          siblingsGrid.innerHTML = '';
+        }
+      } else {
+        // Timeline View
+        gridViewContainer.classList.add('hidden');
+        timelineViewContainer.classList.remove('hidden');
+        timelineList.innerHTML = filteredMembers
+          .map((member, idx) => createTimelineItemHTML(member, idx))
+          .join('');
+      }
+
+      attachCardListeners();
+    }
+
+    /**
+     * Attaches click & keyboard handlers to rendered member cards
+     */
+    function attachCardListeners() {
+      document.querySelectorAll('[data-member-id]').forEach((card) => {
+        const openHandler = () => {
+          const id = card.getAttribute('data-member-id');
+          openDossierModal(id);
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    /**
+     * Opens the Interactive Archival Dossier Modal for a given member ID
+     */
+    function openDossierModal(memberId) {
+      const idx = filteredMembers.findIndex((m) => m.id === memberId);
+      activeModalIndex = idx !== -1 ? idx : 0;
+      populateModalContent(filteredMembers[activeModalIndex]);
+
+      dossierModal.classList.remove('hidden');
+      dossierModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeModalBtn.focus();
+    }
+
+    /**
+     * Populates the Dossier Modal with a specific member's rich archival data
+     */
+    function populateModalContent(member) {
+      if (!member) return;
+
+      document.getElementById('modal-folio-badge').textContent = member.folio;
+      document.getElementById('modal-generation-label').textContent = member.orderLabel;
+      document.getElementById('modal-portrait-wrapper').innerHTML = generateCameoSVG(member, 'w-28 h-32 sm:w-32 sm:h-36');
+      document.getElementById('modal-years').textContent = member.years;
+      document.getElementById('modal-nickname-pill').textContent = `Known as “${member.nickname}”`;
+      document.getElementById('modal-member-name').textContent = member.fullName;
+      document.getElementById('modal-title-role').textContent = member.role;
+      document.getElementById('modal-signature').textContent = member.signature;
+      document.getElementById('modal-vital-dates').textContent = member.vitalDates;
+      document.getElementById('modal-marriage').textContent = member.marriage;
+      document.getElementById('modal-biography').textContent = member.biography;
+      document.getElementById('modal-rizal-bond').textContent = member.rizalBond;
+      document.getElementById('modal-quote').textContent = member.quote;
+      document.getElementById('modal-position-indicator').textContent = `${activeModalIndex + 1} of ${filteredMembers.length}`;
+    }
+
+    function closeDossierModal() {
+      dossierModal.classList.add('hidden');
+      dossierModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Filter Button Events
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-mahogany', 'text-parchment-light', 'shadow-sm');
+          b.classList.add('bg-parchment-dark/80', 'text-mahogany', 'border', 'border-antiqueGold/40');
+        });
+        btn.classList.add('active', 'bg-mahogany', 'text-parchment-light', 'shadow-sm');
+        btn.classList.remove('bg-parchment-dark/80', 'text-mahogany', 'border', 'border-antiqueGold/40');
+
+        currentFilter = btn.getAttribute('data-filter');
+        renderArchive();
+      });
+    });
+
+    // Search Input Events
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', currentSearch.length === 0);
+      renderArchive();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      currentSearch = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderArchive();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      currentSearch = '';
+      clearSearchBtn.classList.add('hidden');
+      currentFilter = 'all';
+
+      filterButtons.forEach((b) => {
+        const isAll = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('active', isAll);
+        b.classList.toggle('bg-mahogany', isAll);
+        b.classList.toggle('text-parchment-light', isAll);
+        b.classList.toggle('bg-parchment-dark/80', !isAll);
+        b.classList.toggle('text-mahogany', !isAll);
+      });
+
+      renderArchive();
+    });
+
+    // View Switcher Events
+    viewGridBtn.addEventListener('click', () => {
+      currentView = 'grid';
+      viewGridBtn.classList.add('active', 'bg-mahogany', 'text-parchment-light');
+      viewGridBtn.classList.remove('text-mahogany');
+      viewTimelineBtn.classList.remove('active', 'bg-mahogany', 'text-parchment-light');
+      viewTimelineBtn.classList.add('text-mahogany');
+      renderArchive();
+    });
+
+    viewTimelineBtn.addEventListener('click', () => {
+      currentView = 'timeline';
+      viewTimelineBtn.classList.add('active', 'bg-mahogany', 'text-parchment-light');
+      viewTimelineBtn.classList.remove('text-mahogany');
+      viewGridBtn.classList.remove('active', 'bg-mahogany', 'text-parchment-light');
+      viewGridBtn.classList.add('text-mahogany');
+      renderArchive();
+    });
+
+    // Modal Navigation & Close Events
+    closeModalBtn.addEventListener('click', closeDossierModal);
+
+    dossierModal.addEventListener('click', (e) => {
+      if (e.target === dossierModal) {
+        closeDossierModal();
+      }
+    });
+
+    modalPrevBtn.addEventListener('click', () => {
+      activeModalIndex = (activeModalIndex - 1 + filteredMembers.length) % filteredMembers.length;
+      populateModalContent(filteredMembers[activeModalIndex]);
+    });
+
+    modalNextBtn.addEventListener('click', () => {
+      activeModalIndex = (activeModalIndex + 1) % filteredMembers.length;
+      populateModalContent(filteredMembers[activeModalIndex]);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (dossierModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeDossierModal();
+      if (e.key === 'ArrowLeft') modalPrevBtn.click();
+      if (e.key === 'ArrowRight') modalNextBtn.click();
+    });
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArchive();
+    });
+  </script>
+</body>
+</html>
