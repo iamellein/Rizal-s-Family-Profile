@@ -118,6 +118,21 @@
       pointer-events: none;
     }
 
+    .archival-photo {
+      overflow: hidden;
+      border: 3px double #856638;
+      background: #efe2c6;
+      box-shadow: 0 5px 14px rgba(44, 30, 22, 0.24), inset 0 0 12px rgba(44, 30, 22, 0.12);
+      filter: sepia(0.14) contrast(1.04);
+    }
+
+    .archival-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
     /* Crimson Wax Seal Styling */
     .wax-seal {
       background: radial-gradient(circle at 32% 30%, #b52b2b, #8b1e1e 58%, #590d0d 100%);
@@ -586,6 +601,7 @@
         quote: '“My father was a model of fathers; he had given us an education commensurate with our small fortune, and through thrift he was able to build a stone house, buy another, and erect a little nipa house in the midst of our orchard.” — José Rizal, Memorias',
         initials: 'FM',
         accentTone: 'mahogany',
+        photoUrl: 'assets/portraits/francisco-mercado.jpg',
         isHero: false
       },
       {
@@ -609,6 +625,7 @@
         quote: '“My mother is a woman of more than ordinary culture; she knows literature and speaks Spanish better than I do. She corrected my poems and gave me good advice when I was studying rhetoric. She is a mathematician and has read many books.” — José Rizal to Ferdinand Blumentritt',
         initials: 'TA',
         accentTone: 'crimson',
+        photoUrl: 'assets/portraits/teodora-alonso.jpg',
         isHero: false
       },
 
@@ -634,6 +651,7 @@
         quote: '“Dearest Neneng, I have received your letter and the ring you sent; never shall I forget the sacrifices you have made so that I might complete my studies across the seas.” — Archival Correspondence Note',
         initials: 'SR',
         accentTone: 'gold',
+        photoUrl: 'assets/portraits/saturnina-rizal.jpg',
         isHero: false
       },
       {
@@ -703,6 +721,7 @@
         quote: '“To Ypia, who knew the secrets of my first youthful affection at La Concordia, my heart always turned with brotherly fondness and lighthearted banter.” — Archival Memoir Note',
         initials: 'OR',
         accentTone: 'gold',
+        photoUrl: 'assets/portraits/olimpia-rizal.jpg',
         isHero: false
       },
       {
@@ -772,6 +791,7 @@
         quote: '“I die just when I see the dawn break, through the gloom of night, to herald the day; and if color is lacking my blood thou shalt take, poured out at need for thy dear sake.” — Mi Último Adiós (1896)',
         initials: 'JR',
         accentTone: 'crimson',
+        photoUrl: 'assets/portraits/jose-rizal.jpg',
         isHero: true
       },
       {
@@ -960,6 +980,22 @@
       `;
     }
 
+    function generateProfilePortrait(member, sizeClass = 'w-24 h-28') {
+      if (!member.photoUrl) {
+        return generateCameoSVG(member, sizeClass);
+      }
+
+      return `
+        <div class="archival-photo ${sizeClass} rounded-lg" title="${member.fullName}">
+          <img
+            src="${member.photoUrl}"
+            alt="Portrait of ${member.fullName}"
+            loading="lazy"
+          />
+        </div>
+      `;
+    }
+
     /**
      * Builds an Archival Scrapbook Card HTML for either Parents (wider feature layout) or Siblings
      */
@@ -996,7 +1032,7 @@
             <!-- Portrait & Primary Identity -->
             <div class="flex ${isParent ? 'flex-col sm:flex-row items-center sm:items-start text-center sm:text-left' : 'items-start'} gap-4">
               <div class="shrink-0 transition-transform duration-300 group-hover:scale-105">
-                ${generateCameoSVG(member, isParent ? 'w-24 h-28 sm:w-28 sm:h-32' : 'w-20 h-24')}
+                ${generateProfilePortrait(member, isParent ? 'w-24 h-28 sm:w-28 sm:h-32' : 'w-20 h-24')}
               </div>
 
               <div class="flex-1 min-w-0">
@@ -1063,7 +1099,7 @@
             >
               <div class="flex ${flexDirection} items-center gap-4">
                 <div class="shrink-0">
-                  ${generateCameoSVG(member, 'w-16 h-20')}
+                  ${generateProfilePortrait(member, 'w-16 h-20')}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -1221,7 +1257,7 @@
 
       document.getElementById('modal-folio-badge').textContent = member.folio;
       document.getElementById('modal-generation-label').textContent = member.orderLabel;
-      document.getElementById('modal-portrait-wrapper').innerHTML = generateCameoSVG(member, 'w-28 h-32 sm:w-32 sm:h-36');
+      document.getElementById('modal-portrait-wrapper').innerHTML = generateProfilePortrait(member, 'w-28 h-32 sm:w-32 sm:h-36');
       document.getElementById('modal-years').textContent = member.years;
       document.getElementById('modal-nickname-pill').textContent = `Known as “${member.nickname}”`;
       document.getElementById('modal-member-name').textContent = member.fullName;
